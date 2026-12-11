@@ -1,5 +1,5 @@
 import pygame
-from physics import particle,a,b
+from physics import Particle,a,b
 
 pygame.init()
 screen = pygame.display.set_mode((1200,900))
@@ -18,13 +18,13 @@ visuals={
     b:particle_style("skyblue",5,1)
 }
 
-def draw_particle(particle:particle,is_trail=False):
+def draw_particle(particle:Particle,is_trail=False):
         if not is_trail:
-            pygame.draw.circle(screen,visuals[particle].color,particle.position,visuals[particle].radius)
+            pygame.draw.circle(screen,visuals[particle].color,particle.pos[:2],visuals[particle].radius)
         else:
-            pygame.draw.circle(trail,visuals[particle].trail_color,particle.position,visuals[particle].trail_radius)
+            pygame.draw.circle(trail,visuals[particle].trail_color,particle.pos[:2],visuals[particle].trail_radius)
 
-def render(particles:list[particle],screen=screen,trail=trail):
+def render(particles:list[Particle],screen=screen,trail=trail):
     for p in particles:
         draw_particle(p,True)
     screen.blit(trail,(0,0))
